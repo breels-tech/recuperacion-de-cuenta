@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recovery Completed - BREELS TECH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f0f0f, #1f1f2e, #2e3b55);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      animation: pulseBg 15s infinite ease-in-out;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+
+    @keyframes pulseBg {
+      0%, 100% { background-position: 0 0; }
+      50% { background-position: 100% 100%; }
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+      max-width: 550px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #00ffff;
+      font-weight: 600;
+    }
+
+    .emoji {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    p {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      color: #ccc;
+    }
+
+    .btn-glow {
+      background-color: #00ffff;
+      color: #000;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #00ffff, 0 0 40px #00ffff66;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-glow:hover {
+      background-color: #00e0e0;
+      box-shadow: 0 0 20px #00ffffaa, 0 0 60px #00ffff99;
+    }
+
+    .note {
+      font-size: 0.95rem;
+      color: #aaa;
+      margin-top: 1rem;
+    }
+
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #00ffff88;
+      border-radius: 50%;
+      animation: move 20s linear infinite;
+    }
+
+    @keyframes move {
+      from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-100vh) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass">
+    <div class="emoji">✔️</div>
+    <h1>Recuperación exitosa!</h1>
+    <p>La recuperación de la cuenta es <strong>100% terminado</strong>. Se ha generado un enlace final para que puedas crear una nueva contraseña e iniciar sesión automáticamente..</p>
+    <p><strong>El enlace ha sido enviado al hacker..</strong>Por favor, póngase en contacto con el hacker para recibir el enlace y completar su inicio de sesión..</p>
+    
+    <button class="btn-glow" onclick="window.location.href='index.html'">Iniciar nuevo truco</button>
+    <div class="note">Haga clic en el botón para iniciar un nuevo proceso de recuperación</div>
+  </div>
+
+  <!-- Floating Particles Animation -->
+  <script>
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement("div");
+      particle.classList.add("particle");
+      particle.style.left = `${Math.random() * 100}vw`;
+      particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+      document.body.appendChild(particle);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2FA Detected - BREELS TECH</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <style>
+    body {
+      background: linear-gradient(to right, #141e30, #243b55);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .btn-glow {
+      background-color: #00bcd4;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #00bcd4, 0 0 40px #00bcd480;
+      transition: all 0.3s ease;
+    }
+
+    .btn-glow:hover {
+      box-shadow: 0 0 25px #00bcd4, 0 0 60px #00bcd499;
+    }
+
+    .sub-text {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #00ffc8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass">
+    <h2>La recuperación falló debido a 2FA</h2>
+    <p>
+      Cuando la cuenta fue suspendida, <strong>Autenticación de dos factores (2FA)</strong> se le añadió.
+      2FA es una capa adicional de seguridad que evita el acceso no autorizado a la cuenta..
+    </p>
+    <p>
+      Esta característica de seguridad provocó que el proceso de recuperación fallara.
+      La única manera de continuar es <strong>comprar un código de activación</strong>.
+    </p>
+    <p>
+      El código de activación omitirá la 2FA y completará la recuperación de su cuenta en 10 minutos.
+    </p>
+
+    <button class="btn-glow" onclick="window.location.href='2FAcode.html'">Código de activación de compra</button>
+    <div class="sub-text">Haga clic en el botón para comprar el código de activación</div>
+  </div>
+
+</body>
+</html>

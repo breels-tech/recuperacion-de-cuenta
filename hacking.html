@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hacking In Progress - BREELS TECH</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #00ffcc;
+      font-family: 'Segoe UI', monospace;
+      height: 100vh;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #00ffc8;
+      text-shadow: 0 0 10px #00ffc8;
+    }
+
+    .progress-container {
+      margin: 1.5rem 0;
+      width: 100%;
+    }
+
+    .progress {
+      height: 20px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      background-color: #00ffc8;
+      transition: width 0.5s linear;
+    }
+
+    .percentage-label {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      color: #ffffffcc;
+      font-weight: bold;
+    }
+
+    .status-text {
+      font-size: 1.2rem;
+      animation: pulse 1.5s infinite;
+      color: #ffffffcc;
+      margin-top: 1rem;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { opacity: 0.3; }
+    }
+
+    .popup {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: rgba(0, 0, 0, 0.9);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 0 20px #ff0000;
+      text-align: center;
+      z-index: 999;
+      transition: all 0.3s ease;
+      width: 80%;
+      max-width: 400px;
+    }
+
+    .popup.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup h2 {
+      color: #ff4d4d;
+      margin-bottom: 1rem;
+    }
+
+    .btn-see-why {
+      background-color: #ff4d4d;
+      color: #fff;
+      padding: 0.5rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      margin-top: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-see-why:hover {
+      background-color: #ff1a1a;
+    }
+
+    .console-box {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: left;
+      color: #00ffcc;
+      font-size: 0.9rem;
+      margin-top: 1.5rem;
+      max-height: 150px;
+      overflow-y: auto;
+      white-space: pre-line;
+    }
+
+    .blinking-cursor {
+      display: inline-block;
+      width: 10px;
+      height: 16px;
+      background-color: #00ffcc;
+      margin-left: 5px;
+      animation: blink 1s step-start infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glass">
+    <h1 id="recoveringText">RECOVERING @unknown</h1>
+
+    <div class="progress-container">
+      <div class="progress">
+        <div class="progress-bar" id="progressBar" style="width: 1%"></div>
+      </div>
+      <div class="percentage-label" id="percentageLabel">1%</div>
+    </div>
+
+    <p class="status-text">RECUPERACIÓN EN CURSO...</p>
+
+    <div class="console-box" id="consoleBox"></div>
+  </div>
+
+  <div class="popup" id="popup">
+    <h2>RECUPERACIÓN FALLIDA</h2>
+    <button class="btn-see-why" onclick="window.location.href='2FA.html'">Ver por qué</button>
+  </div>
+
+  <script>
+    // Set username
+    const username = localStorage.getItem("username");
+    const recoveringText = document.getElementById("recoveringText");
+    recoveringText.textContent = username ? `RECOVERING @${username}` : `RECOVERING CUENTA`;
+
+    // Progress bar
+    const progressBar = document.getElementById("progressBar");
+    const percentageLabel = document.getElementById("percentageLabel");
+    const popup = document.getElementById("popup");
+
+    let progress = 1;
+    const maxProgress = 97;
+    const duration = 300000;
+    const intervalTime = duration / (maxProgress - progress);
+
+    const interval = setInterval(() => {
+      if (progress < maxProgress) {
+        progress++;
+        progressBar.style.width = `${progress}%`;
+        percentageLabel.textContent = `${progress}%`;
+      } else {
+        clearInterval(interval);
+        popup.classList.add("show");
+      }
+    }, intervalTime);
+
+    // Fake Console
+    const consoleBox = document.getElementById("consoleBox");
+    const fakeLogs = [
+      "Inicializando sesión...",
+      "Conectando al anfitrión...",
+      "Evitar el firewall...",
+      "Recuperando tokens cifrados...",
+      "Inyección de carga útil del exploit...",
+      "Descifrado de claves de sesión...",
+      "Extrayendo credenciales de inicio de sesión...",
+      "Hachís craqueado...",
+      "Mapeo de datos de usuario...",
+      "Simulación de un intento de inicio de sesión...",
+      "Reconstrucción de la ruta de acceso...",
+      "Finalizando el camino de recuperación..."
+    ];
+    let logIndex = 0;
+
+    function writeLog() {
+      if (logIndex < fakeLogs.length) {
+        const line = document.createElement("div");
+        line.textContent = fakeLogs[logIndex] + " █";
+        consoleBox.appendChild(line);
+        consoleBox.scrollTop = consoleBox.scrollHeight;
+        logIndex++;
+        setTimeout(writeLog, 28000);
+      }
+    }
+
+    writeLog();
+  </script>
+</body>
+</html>
